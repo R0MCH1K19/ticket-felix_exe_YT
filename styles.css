@@ -531,7 +531,39 @@ body { overflow-x: hidden; }
     color: #c0c0c0;
     font-weight: 400;
 }
+/* ===== СЛОЙ С ВОЛНОЙ ===== */
+.gis-wave-layer {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    
+    /* 
+      ВОТ ТО САМОЕ СМЕЩЕНИЕ. 
+      Если у тебя было идеально на 833px, ставь 833px. 
+      Если на 755px — ставь 755px.
+    */
+    top: 833px; 
+    
+    height: 20px; /* Высота волны */
+    background-image: url('pictures/perforation.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    z-index: 5; 
+    pointer-events: none; 
+}
 
+/* ===== КОНТЕНТ (ДАННЫЕ) ===== */
+.gis-content {
+    position: relative;
+    z-index: 10; 
+    padding: 0 20px 40px;
+    
+    /* 
+      И то самое смещение данных. 
+      Если волна на 755px, то данные поднимаем на -240px.
+    */
+    margin-top: calc(-50% - 240px); 
+}
 /* Кнопка «История оплат» */
 .gis-history {
     background: #ffffff !important;
